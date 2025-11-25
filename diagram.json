@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "author": "Mr Zap",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": -4.76, "attrs": {} },
+    { "type": "wokwi-mpu6050", "id": "imu1", "top": 157.42, "left": 136.72, "attrs": {} },
+    { "type": "wokwi-led", "id": "led1", "top": 6, "left": 119, "attrs": { "color": "red" } },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": -7.2,
+      "left": -94.2,
+      "attrs": { "volume": "0.1" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "imu1:VCC", "esp:3V3", "red", [ "v-182.4", "h-211.12" ] ],
+    [ "imu1:GND", "esp:GND.1", "black", [ "v-19.2", "h-95.92", "v76.8", "h-124.8", "v-67.2" ] ],
+    [ "imu1:SCL", "esp:22", "yellow", [ "v0" ] ],
+    [ "imu1:SDA", "esp:21", "limegreen", [ "v0" ] ],
+    [ "imu1:AD0", "esp:16", "magenta", [ "v0" ] ],
+    [ "led1:C", "esp:GND.1", "black", [ "v96", "h0.4" ] ],
+    [ "bz1:1", "esp:GND.1", "black", [ "v76.8", "h38.4" ] ],
+    [ "led1:A", "esp:15", "green", [ "v0" ] ],
+    [ "bz1:2", "esp:18", "green", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
